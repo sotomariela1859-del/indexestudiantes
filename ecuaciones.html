@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecuaciones cuadráticas</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f6fb;color:#243047;margin:0;padding:25px}
+main{max-width:650px;margin:25px auto;background:white;padding:28px;border-radius:15px;box-shadow:0 5px 18px #1b315015}
+h1{color:#263f73;text-align:center}p{text-align:center;color:#596780}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+label{display:block;font-weight:bold;margin:12px 0 6px}input{width:100%;padding:12px;border:1px solid #cbd4e3;border-radius:8px;font-size:16px}
+button{width:100%;margin-top:20px;padding:13px;background:#31569a;color:white;border:0;border-radius:8px;font-size:16px;cursor:pointer}
+button:hover{background:#1f3d76}.result{margin-top:20px;padding:16px;background:#edf3ff;border-radius:9px;line-height:1.7;min-height:55px}
+nav{text-align:center;margin-top:20px}a{color:#31569a}
+@media(max-width:450px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Calculadora de ecuaciones cuadráticas</h1>
+<p>Resuelve una ecuación de la forma <strong>ax² + bx + c = 0</strong>.</p>
+<div class="fields">
+  <div><label for="a">Coeficiente a</label><input id="a" type="number" step="any" placeholder="Ej. 1"></div>
+  <div><label for="b">Coeficiente b</label><input id="b" type="number" step="any" placeholder="Ej. -5"></div>
+  <div><label for="c">Coeficiente c</label><input id="c" type="number" step="any" placeholder="Ej. 6"></div>
+</div>
+<button onclick="resolver()">Calcular soluciones</button>
+<div class="result" id="resultado" aria-live="polite">Aquí aparecerán los resultados.</div>
+<nav><a href="index.html">← Volver al índice</a></nav>
+</main>
+<script>
+function resolver(){
+  const a=Number(document.getElementById('a').value);
+  const b=Number(document.getElementById('b').value);
+  const c=Number(document.getElementById('c').value);
+  const salida=document.getElementById('resultado');
+  if(document.getElementById('a').value==='' || document.getElementById('b').value==='' || document.getElementById('c').value===''){
+    salida.textContent='Por favor, completa los tres coeficientes.';return;
+  }
+  if(a===0){salida.textContent='El coeficiente a no puede ser 0. Así no sería una ecuación cuadrática.';return;}
+  const d=b*b-4*a*c;
+  if(d>0){
+    const x1=(-b+Math.sqrt(d))/(2*a), x2=(-b-Math.sqrt(d))/(2*a);
+    salida.innerHTML='Discriminante: '+d+'<br>Dos soluciones reales:<br>x₁ = '+x1.toFixed(4)+'<br>x₂ = '+x2.toFixed(4);
+  }else if(d===0){
+    const x=-b/(2*a);
+    salida.innerHTML='Discriminante: 0<br>Una solución real doble:<br>x = '+x.toFixed(4);
+  }else{
+    const real=(-b/(2*a)), imaginaria=(Math.sqrt(-d)/Math.abs(2*a));
+    salida.innerHTML='Discriminante: '+d+'<br>No existen soluciones reales.<br>Soluciones complejas:<br>x₁ = '+real.toFixed(4)+' + '+imaginaria.toFixed(4)+'i<br>x₂ = '+real.toFixed(4)+' - '+imaginaria.toFixed(4)+'i';
+  }
+}
+</script>
+</body>
+</html>

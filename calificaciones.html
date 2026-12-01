@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro de calificaciones</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #243047;
+    margin: 0;
+    padding: 24px;
+}
+
+main {
+    max-width: 950px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #263f73;
+}
+
+.panel, .tabla {
+    background: white;
+    padding: 23px;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px #1b315015;
+    margin: 20px 0;
+}
+
+.formgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 8px 0 5px;
+}
+
+input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd4e3;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    padding: 11px 16px;
+    background: #31569a;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #1f3d76;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e4e9f1;
+    text-align: center;
+}
+
+th {
+    background: #edf3ff;
+}
+
+.tablewrap {
+    overflow-x: auto;
+}
+
+.empty {
+    text-align: center;
+    color: #65718a;
+    padding: 20px;
+}
+
+nav {
+    text-align: center;
+    margin: 25px;
+}
+
+a {
+    color: #31569a;
+}
+
+small {
+    color: #65718a;
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<h1>Registro de calificaciones parciales</h1>
+
+<section class="panel">
+
+<h2>Registrar alumno</h2>
+
+<form id="formulario">
+
+<div class="formgrid">
+
+    <div>
+        <label for="nombre">Nombre del alumno</label>
+        <input id="nombre" type="text" placeholder="Nombre completo" required>
+    </div>
+
+    <div>
+        <label for="grupo">Grupo</label>
+        <input id="grupo" type="text" placeholder="Ej. 4A" required>
+    </div>
+
+    <div>
+        <label for="p1">Parcial 1 (0 a 10)</label>
+        <input id="p1" type="number" min="0" max="10" step="0.1" required>
+    </div>
+
+    <div>
+        <label for="p2">Parcial 2 (0 a 10)</label>
+        <input id="p2" type="number" min="0" max="10" step="0.1" required>
+    </div>
+
+    <div>
+        <label for="p3">Parcial 3 (0 a 10)</label>
+        <input id="p3" type="number" min="0" max="10" step="0.1" required>
+    </div>
+
+</div>
+
+<button type="submit">Guardar alumno</button>
+
+</form>
+
+<p>
+<small>Los registros se guardan en este navegador mediante almacenamiento local.</small>
+</p>
+
+</section>
+
+
+<section class="tabla">
+
+<h2>Alumnos registrados</h2>
+
+<div class="tablewrap">
+
+<table>
+
+<thead>
+<tr>
+    <th>Alumno</th>
+    <th>Grupo</th>
+    <th>Parcial 1</th>
+    <th>Parcial 2</th>
+    <th>Parcial 3</th>
+    <th>Promedio</th>
+</tr>
+</thead>
+
+<tbody id="lista"></tbody>
+
+</table>
+
+</div>
+
+<div id="vacio" class="empty">
+Todavía no hay alumnos registrados.
+</div>
+
+</section>
+
+<nav>
+<a href="index.html">← Volver al índice</a>
+</nav>
+
+</main>
+
+
+<script>
+
+// Cargar alumnos guardados
+let alumnos = [];
+
+try {
+    alumnos = JSON.parse(localStorage.getItem('alumnosEscolares') || '[]');
+
+    if (!Array.isArray(alumnos)) {
+        alumnos = [];
+    }
+} catch (error) {
+    alumnos = [];
+    alert("No se pudieron leer los registros guardados.");
+}
+
+
+// Función para guardar alumnos
+function guardar() {
+
+    try {
+        localStorage.setItem(
+            'alumnosEscolares',
+            JSON.stringify(alumnos)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        alert("No se pudieron guardar los alumnos. Revisa el almacenamiento del navegador.");
+
+        return false;
+    }
+
+}
+
+
+// Función para agregar alumno
+document.getElementById('formulario').addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    const nombre = document.getElementById('nombre').value.trim();
+    const grupo = document.getElementById('grupo').value.trim();
+
+    const p1 = document.getElementById('p1').value;
+    const p2 = document.getElementById('p2').value;
+    const p3 = document.getElementById('p3').value;
+
+    if (!nombre || !grupo || p1 === '' || p2 === '' || p3 === '') {
+        alert("Completa todos los campos.");
+        return;
+    }
+
+    const notas = [Number(p1), Number(p2), Number(p3)];
+
+    if (notas.some(n => !Number.isFinite(n) || n < 0 || n > 10)) {
+        alert("Las calificaciones deben estar entre 0 y 10.");
+        return;
+    }
+
+    const nuevoAlumno = {
+        nombre: nombre,
+        grupo: grupo,
+        notas: notas
+    };
+
+    // Guardar temporalmente el alumno
+    alumnos.push(nuevoAlumno);
+
+    // Guardar en el navegador
+    if (!guardar()) {
+        alumnos.pop();
+        return;
+    }
+
+    // Actualizar tabla
+    dibujar();
+
+    // Limpiar formulario
+    document.getElementById('formulario').reset();
+
+    alert("¡Alumno guardado correctamente!");
+
+});
+
+
+// Mostrar alumnos registrados
+function dibujar() {
+
+    const lista = document.getElementById('lista');
+
+    lista.innerHTML = '';
+
+    alumnos.forEach(function(a) {
+
+        const promedio = a.notas.reduce((s, n) => s + n, 0) / 3;
+
+        const tr = document.createElement('tr');
+
+        const datos = [
+            a.nombre,
+            a.grupo,
+            a.notas[0].toFixed(1),
+            a.notas[1].toFixed(1),
+            a.notas[2].toFixed(1),
+            promedio.toFixed(2)
+        ];
+
+        datos.forEach(function(dato) {
+
+            const td = document.createElement('td');
+
+            td.textContent = dato;
+
+            tr.appendChild(td);
+
+        });
+
+        lista.appendChild(tr);
+
+    });
+
+    document.getElementById('vacio').style.display =
+        alumnos.length > 0 ? 'none' : 'block';
+
+}
+
+
+// Mostrar registros al abrir la página
+dibujar();
+
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>matemáticas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #dce9df;
+            color: #263d30;
+        }
+
+        header {
+            background-color: #387653;
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+        }
+
+        header p {
+            margin: 0;
+            color: #e5f1e8;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px #00000015;
+            text-align: center;
+        }
+
+        .emoji {
+            font-size: 40px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            color: #387653;
+        }
+
+        .card p {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        a {
+            display: inline-block;
+            background-color: #4d9167;
+            color: white;
+            text-decoration: none;
+            padding: 10px 17px;
+            border-radius: 7px;
+            margin-top: 8px;
+        }
+
+        a:hover {
+            background-color: #286044;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #536b5b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Mi Ployecto de Matemáticas</h1>
+        <p>erramientas para realizar diferentes ejercicios</p>
+    </header>
+
+    <main>
+        <section class="grid">
+
+            <article class="card">
+                <div class="emoji">📐</div>
+                <h2>Ecuaciones cuadráticas</h2>
+                <p>En esta sección puedes resolver ecuaciones de segundo grado colocando los valores correspondientes.</p>
+                <a href="ecuaciones.html">Entrar</a>
+            </article>
+
+            <article class="card">
+                <div class="emoji">📏</div>
+                <h2>Figuras geométricas</h2>
+                <p>Calcula el área y el perímetro de diferentes figuras utilizando sus medidas.</p>
+                <a href="figurasc.html">Entrar</a>
+            </article>
+
+            <article class="card">
+                <div class="emoji">📝</div>
+                <h2>Calificaciones</h2>
+                <p>Agrega alumnos, registra sus calificaciones y revisa el promedio que obtiene cada uno.</p>
+                <a href="calificaciones.html">Entrar</a>
+            </article>
+
+        </section>
+    </main>
+
+    <footer>
+        Proyecto escolar de Matemáticas
+    </footer>
+
+</body>
+</html>

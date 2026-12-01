@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Áreas y perímetros</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f3f6fb;color:#243047;margin:0;padding:24px}
+main{max-width:1000px;margin:auto}h1{text-align:center;color:#263f73} .intro{text-align:center;color:#596780}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:white;border-radius:14px;padding:20px;box-shadow:0 5px 18px #1b315015}
+.card h2{text-align:center;color:#31569a}.drawing{height:105px;display:flex;align-items:center;justify-content:center}
+svg{width:130px;height:100px}label{display:block;font-weight:bold;margin:10px 0 5px}
+input{width:100%;padding:10px;border:1px solid #cbd4e3;border-radius:7px;font-size:15px}
+button{width:100%;padding:11px;margin-top:14px;background:#31569a;color:white;border:0;border-radius:8px;cursor:pointer}
+.result{margin-top:12px;background:#edf3ff;padding:11px;border-radius:8px;min-height:42px;line-height:1.5}
+nav{text-align:center;margin:25px}a{color:#31569a}
+</style>
+</head>
+<body>
+<main>
+<h1>Calculadora de áreas y perímetros</h1>
+<p class="intro">Selecciona una figura e ingresa las medidas solicitadas.</p>
+<section class="grid">
+<article class="card">
+<h2>Cuadrado</h2>
+<div class="drawing"><svg viewBox="0 0 130 100" role="img" aria-label="Imagen de un cuadrado"><rect x="35" y="10" width="60" height="60" fill="#dce8ff" stroke="#31569a" stroke-width="3"/><text x="65" y="88" text-anchor="middle" font-size="11">lado</text></svg></div>
+<label for="lado">Medida del lado</label><input id="lado" type="number" min="0" step="any" placeholder="Ej. 5">
+<button onclick="cuadrado()">Calcular</button><div class="result" id="rCuadrado">Resultado aquí.</div>
+</article>
+<article class="card">
+<h2>Rectángulo</h2>
+<div class="drawing"><svg viewBox="0 0 130 100" role="img" aria-label="Imagen de un rectángulo"><rect x="18" y="20" width="94" height="52" fill="#e1f4e9" stroke="#278451" stroke-width="3"/><text x="65" y="88" text-anchor="middle" font-size="11">base</text></svg></div>
+<label for="base">Base</label><input id="base" type="number" min="0" step="any" placeholder="Ej. 8">
+<label for="alturaR">Altura</label><input id="alturaR" type="number" min="0" step="any" placeholder="Ej. 4">
+<button onclick="rectangulo()">Calcular</button><div class="result" id="rRectangulo">Resultado aquí.</div>
+</article>
+<article class="card">
+<h2>Triángulo</h2>
+<div class="drawing"><svg viewBox="0 0 130 100" role="img" aria-label="Imagen de un triángulo"><polygon points="65,8 15,82 115,82" fill="#fff0d8" stroke="#bd7920" stroke-width="3"/></svg></div>
+<label for="baseT">Base</label><input id="baseT" type="number" min="0" step="any" placeholder="Ej. 6">
+<label for="alturaT">Altura</label><input id="alturaT" type="number" min="0" step="any" placeholder="Ej. 4">
+<label for="lado1">Lado 1</label><input id="lado1" type="number" min="0" step="any" placeholder="Ej. 5">
+<label for="lado2">Lado 2</label><input id="lado2" type="number" min="0" step="any" placeholder="Ej. 5">
+<button onclick="triangulo()">Calcular</button><div class="result" id="rTriangulo">Resultado aquí.</div>
+</article>
+<article class="card">
+<h2>Círculo</h2>
+<div class="drawing"><svg viewBox="0 0 130 100" role="img" aria-label="Imagen de un círculo"><circle cx="65" cy="48" r="36" fill="#f5e2f7" stroke="#9850a3" stroke-width="3"/><line x1="65" y1="48" x2="101" y2="48" stroke="#9850a3" stroke-width="2"/><text x="82" y="42" font-size="11">r</text></svg></div>
+<label for="radio">Radio</label><input id="radio" type="number" min="0" step="any" placeholder="Ej. 3">
+<button onclick="circulo()">Calcular</button><div class="result" id="rCirculo">Resultado aquí.</div>
+</article>
+</section>
+<nav><a href="index.html">← Volver al índice</a></nav>
+</main>
+<script>
+function valor(id){return Number(document.getElementById(id).value)}
+function valido(ids){return ids.every(id=>document.getElementById(id).value!=='' && valor(id)>0 && Number.isFinite(valor(id)))}
+function mostrar(id,area,perimetro){document.getElementById(id).innerHTML='Área: '+area.toFixed(2)+'<br>Perímetro: '+perimetro.toFixed(2)}
+function cuadrado(){if(!valido(['lado'])){rCuadrado.textContent='Ingresa una medida mayor que 0.';return}let l=valor('lado');mostrar('rCuadrado',l*l,4*l)}
+function rectangulo(){if(!valido(['base','alturaR'])){rRectangulo.textContent='Ingresa medidas mayores que 0.';return}let b=valor('base'),h=valor('alturaR');mostrar('rRectangulo',b*h,2*(b+h))}
+function triangulo(){let ids=['baseT','alturaT','lado1','lado2'];if(!valido(ids)){rTriangulo.textContent='Completa todas las medidas con números mayores que 0.';return}let b=valor('baseT'),h=valor('alturaT'),a=valor('lado1'),c=valor('lado2');if(a+c<=b||a+b<=c||b+c<=a){rTriangulo.textContent='Las medidas de los tres lados no forman un triángulo.';return}mostrar('rTriangulo',(b*h)/2,a+b+c)}
+function circulo(){if(!valido(['radio'])){rCirculo.textContent='Ingresa un radio mayor que 0.';return}let r=valor('radio');mostrar('rCirculo',Math.PI*r*r,2*Math.PI*r)}
+</script>
+</body>
+</html>
